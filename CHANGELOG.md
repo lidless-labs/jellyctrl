@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-02
+
+Item reads require a user ID. Several previously ungated MCP writes now require
+explicit confirmation. Favorite item reads include all item types by default.
+The declared Node minimum is 20.18.1, the minimum already required by Undici.
+
 ### Added
 
 - `jellyfin_health_brief` and `jellyctrl health-brief` summarize seven daily
@@ -21,8 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Bumped `@lidless-labs/effect-operator-kit` to
-  `1505318b2625fc273c51018389e2c61677e073d7`. Tool results, including error
+- Updated `@lidless-labs/effect-operator-kit` to v0.3.0. Tool results, including error
   results, are now capped at 90,000 UTF-8 bytes. An oversize result is cut with
   a `[truncated: output was N bytes, limit is M bytes ...]` marker and carries
   `structuredContent: { truncated: true, ... }`. Results under the cap are
@@ -189,7 +194,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Initial scaffold: 20 MCP tools for Jellyfin covering system info,
   libraries, users, sessions, items, scheduled tasks, and activity log.
 
-[Unreleased]: https://github.com/lidless-labs/jellyctrl/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/lidless-labs/jellyctrl/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/lidless-labs/jellyctrl/compare/v0.4.3...v0.5.0
 [0.4.0]: https://github.com/lidless-labs/jellyctrl/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/lidless-labs/jellyctrl/releases/tag/v0.3.0
 [0.2.0]: https://github.com/lidless-labs/jellyctrl/commits/9ea3acd
