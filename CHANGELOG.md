@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-02
+
+Version 0.5.0 was tagged on GitHub and was never published to npm. This
+is the first npm release in the 0.5 series. The 0.5.0 notes below describe
+the upgrade from 0.4.3.
+
+### Fixed
+
+- Publish to npm from the tag workflow using trusted publishing.
+
 ## [0.5.0] - 2026-12-02
 
 Item reads require a user ID. Several previously ungated MCP writes now require
