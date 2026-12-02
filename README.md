@@ -2,7 +2,7 @@
 
 ## What it does
 
-jellyctrl provides a read-only CLI and an MCP server for Jellyfin. Use the CLI to check server health, see what is playing, or search a library. The MCP server also exposes playback controls, user management, and other operations that change Jellyfin state.
+jellyctrl provides a CLI and an MCP server for Jellyfin. Use the CLI to check server health, see what is playing, search a library, or perform other Jellyfin operations. The MCP server also exposes playback controls, user management, and other operations that change Jellyfin state.
 
 ## Install
 
@@ -43,6 +43,7 @@ Run `jellyfin-mcp-http` with the Jellyfin settings and at least one HTTP bearer 
 | `JELLYFIN_MCP_HTTP_HOST` | IPv4 or IPv6 loopback only. Accepted values are `127.0.0.1` (default) and `::1`. |
 | `JELLYFIN_MCP_HTTP_PORT` | Integer from 1 to 65535. Defaults to 3000. |
 | `JELLYFIN_MCP_HTTP_TOKEN` | Token whose mode is set by `JELLYFIN_MCP_REMOTE_MODE`, which defaults to `observe`. |
+| `JELLYFIN_MCP_REMOTE_MODE` | Mode for the unscoped token. Accepts `observe`, `managed`, or `full`. Defaults to `observe`. |
 | `JELLYFIN_MCP_HTTP_TOKEN_READ` | `observe` token for read-only access. |
 | `JELLYFIN_MCP_HTTP_TOKEN_ROUTINE` | `managed` token for reads and routine writes, such as pausing playback. |
 | `JELLYFIN_MCP_HTTP_TOKEN_HIGH_IMPACT` | `full` token for reads, routine writes, and high-impact operations. |
