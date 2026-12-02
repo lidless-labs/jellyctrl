@@ -53,12 +53,14 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@11.21.1
       - run: npm ci
       - run: npm run build
       - name: Publish if version is new
@@ -68,7 +70,5 @@ jobs:
           if npm view "$PKG@$VER" version 2>/dev/null | grep -qx "$VER"; then
             echo "$PKG@$VER already on npm; skipping publish"
           else
-            npm publish
+            npm publish --provenance
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
