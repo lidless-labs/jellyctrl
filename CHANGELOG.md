@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Item reads require a user ID. Several previously ungated MCP writes now require
 explicit confirmation. Favorite item reads include all item types by default.
+The declared Node minimum is 20.18.1, the minimum already required by Undici.
 
 ### Added
 
