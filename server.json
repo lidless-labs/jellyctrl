@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lidless-labs/jellyctrl",
+  "title": "Jellyfin Media CLI & MCP Server",
+  "description": "Jellyfin CLI and MCP server for libraries, playback sessions, scans, and users with gated writes.",
+  "version": "0.5.2",
+  "websiteUrl": "https://lidless.dev/jellyfin-mcp",
+  "repository": {
+    "url": "https://github.com/lidless-labs/jellyctrl",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "jellyfin-mcp",
+      "version": "0.5.2",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "JELLYFIN_URL",
+          "description": "Configuration value for JELLYFIN_URL",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "JELLYFIN_API_KEY",
+          "description": "Configuration value for JELLYFIN_API_KEY",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
