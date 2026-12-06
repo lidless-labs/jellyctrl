@@ -1,6 +1,6 @@
 {
   "name": "jellyfin-mcp",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "jellyctrl operator CLI for Jellyfin with a compatible MCP adapter for typed tool calls",
   "type": "module",
   "main": "dist/index.js",
@@ -41,7 +41,14 @@
     "model-context-protocol",
     "llm-tools",
     "claude",
-    "home-media"
+    "home-media",
+    "jellyfin-mcp",
+    "homelab",
+    "self-hosted",
+    "mcp-server",
+    "claude-code",
+    "cursor",
+    "lidless-labs"
   ],
   "engines": {
     "node": ">=20.18.1"
@@ -68,5 +75,6 @@
     "dist",
     "README.md",
     "LICENSE"
-  ]
+  ],
+  "mcpName": "io.github.lidless-labs/jellyctrl"
 }

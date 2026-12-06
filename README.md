@@ -96,6 +96,37 @@ flowchart TD
     Confirm -->|Yes| Restart["POST /System/Restart to Jellyfin"]
 ```
 
+## Why not the Jellyfin Web UI or raw API scripts?
+
+| Approach | Library, session, and user ops | Write safety for AI agents | CLI + MCP in one package |
+| --- | --- | --- | --- |
+| **jellyctrl** | Typed queries for libraries, playback sessions, scans, tasks, and users | Writes gated by default, destructive calls confirm-gated | Yes (`jellyctrl` + `jellyfin-mcp`) |
+| Jellyfin Web UI | Full visual admin console | Human click-driven | No |
+| `curl` / Python API scripts | Flexible one-offs | Manual auth and error handling | Scripts only |
+
+Keep the Jellyfin web dashboard for initial server setup and playback. Use `jellyctrl` when you want cron jobs, shell scripts, or an AI client (Claude Code, Claude Desktop, Cursor, Codex) to check active streams, trigger library scans, or audit users with explicit write gates.
+
+## FAQ
+
+**Can an AI agent delete media files or user accounts through `jellyctrl`?**
+No. Mutating and destructive actions stay gated behind explicit opt-in and confirmation flags.
+
+**Does `jellyctrl` work over both CLI and MCP?**
+Yes. Installing `jellyfin-mcp` provides `jellyctrl` (and `jellyctl`) for shell/cron usage plus `jellyfin-mcp` for stdio MCP clients.
+
+**Does `jellyctrl` require any Jellyfin server plugin?**
+No. It speaks directly to the standard Jellyfin HTTP API using an API key (`JELLYFIN_URL` and `JELLYFIN_API_KEY`).
+
+## Part of Lidless Labs
+
+`jellyctrl` is maintained by [Lidless Labs](https://lidless.dev) ([GitHub](https://github.com/lidless-labs)). Related homelab tools:
+
+- [immichctrl](https://github.com/lidless-labs/immichctrl) - Immich photo library CLI and MCP server, writes off by default
+- [adguardctrl](https://github.com/lidless-labs/adguardctrl) - AdGuard Home DNS CLI and MCP server with confirm-gated writes
+- [proxmox-mcp](https://github.com/lidless-labs/proxmox-mcp) - Proxmox VE MCP server and CLI with gated writes
+- [n8nctrl](https://github.com/lidless-labs/n8nctrl) - n8n workflow inspection, validation, and ops over CLI and MCP
+- [watchtower](https://github.com/lidless-labs/watchtower) - self-hosted NOC dashboard for LibreNMS and Proxmox VE
+
 ## Development
 
 Run these commands from a source checkout. The verifier runs TypeScript checks, Vitest with mocked Jellyfin requests, and the build.
