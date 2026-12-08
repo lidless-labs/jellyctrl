@@ -54,22 +54,22 @@
     "node": ">=20.18.1"
   },
   "dependencies": {
-    "@effect/platform": "^0.96.2",
+    "@effect/platform": "^0.97.2",
     "@lidless-labs/effect-operator-kit": "github:lidless-labs/effect-operator-kit#f4f674f42688bbf88af89861c8675638c91a8fce",
     "@modelcontextprotocol/sdk": "^1.32.1",
     "effect": "^3.21.4",
-    "undici": "^7.30.1",
+    "undici": "^8.14.0",
     "zod": "^4.6.6"
   },
   "overrides": {
     "@hono/node-server": "1.19.17"
   },
   "devDependencies": {
-    "@types/node": "^25.6.0",
-    "tsup": "^8.4.0",
+    "@types/node": "^26.6.11",
+    "tsup": "^9.0.0",
     "tsx": "^4.19.3",
     "typescript": "^7.0.2",
-    "vitest": "^4.1.5"
+    "vitest": "^5.1.2"
   },
   "files": [
     "dist",
